@@ -55,7 +55,7 @@ The panel reads the memo, identifies close interpretive questions from the issue
 
 ### Integrated with jetmemo
 
-When both jetpanel and [jetmemo](https://github.com/jtufte/jetmemo-skill) are installed, jetmemo can optionally invoke the panel during bench memo generation. This happens automatically when:
+When both jetpanel and [jetmemo](https://github.com/jet52/jetmemo-skill) are installed, jetmemo can optionally invoke the panel during bench memo generation. This happens automatically when:
 
 1. `recommend_mode` is enabled (user says "with recommendation")
 2. The legal framing identifies a close interpretive question

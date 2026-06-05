@@ -1,0 +1,8 @@
+{
+  "name": "jetpanel",
+  "version": "1.0.1",
+  "description": "Multi-perspective interpretive analysis panel (textualist, originalist, and other methodologies) for close statutory and constitutional questions.",
+  "author": { "name": "JET" },
+  "homepage": "https://github.com/jet52/jetpanel",
+  "skills": "./skill"
+}
