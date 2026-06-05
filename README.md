@@ -2,6 +2,18 @@
 
 Multi-perspective legal analysis panel for close questions of statutory or constitutional interpretation. A [Claude Code](https://docs.anthropic.com/en/docs/claude-code) skill.
 
+## Not an Official Court Product
+
+jetpanel is an independent, open-source project published by an individual in a
+personal capacity as legal-educational software, consistent with Rule 3.1 of the
+North Dakota Code of Judicial Conduct. It is not authorized, endorsed, or
+maintained by the North Dakota Supreme Court or the state court system, and is
+being developed without court staff, equipment, or resources. Its output is
+machine-generated analysis illustrating how different interpretive methodologies
+reason about a question; the panelists are AI approximations of named approaches,
+not the actual views of the scholars or judges referenced, of the Court, or of any
+justice. It is neither a prediction of how any case will be decided nor legal advice.
+
 ## What It Does
 
 Deploys a panel of five (optionally six) subagents, each representing a distinct jurisprudential methodology, to analyze the same interpretive question in parallel. The current roster reflects one set of interpretive approaches -- feel free to add panelists representing other interpretive approaches you want in the mix.
