@@ -1,6 +1,6 @@
 ---
 name: jetpanel
-version: 1.0.1
+version: 1.0.2
 description: 'Multi-perspective legal analysis panel for close questions of statutory or constitutional interpretation. Deploys subagents representing distinct jurisprudential methodologies (textualist, originalist, natural law, living constitutionalist, pragmatist) to analyze the same question in parallel, then synthesizes convergence and divergence. Use when the user provides a legal interpretive question or a bench memo with close questions. Triggers: interpretive panel, panel analysis, jetpanel, jet panel, run the panel, multi-perspective analysis, run panel analysis.'
 ---
 
@@ -10,10 +10,12 @@ Deploy a panel of jurisprudential subagents to analyze close questions of statut
 
 ## Fixed Paths
 
+`${CLAUDE_SKILL_DIR}` below is replaced by the harness with this skill's absolute directory (standalone install, plugin cache, or Cowork mount alike) before you read this file — the paths you see are literal.
+
 | Resource       | Path                                                   |
 | -------------- | ------------------------------------------------------ |
-| This skill     | `~/.claude/skills/jetpanel/`                           |
-| Panel roster   | `~/.claude/skills/jetpanel/references/panel-roster.md` |
+| This skill     | `${CLAUDE_SKILL_DIR}/`                                 |
+| Panel roster   | `${CLAUDE_SKILL_DIR}/references/panel-roster.md`       |
 | Local authority| `~/refs/`                                              |
 
 **Read access to `~/refs/` is pre-authorized.** All agents (including subagents) may read files from this directory without additional permission. Do not modify or delete existing files. Read `~/refs/CLAUDE.md` for directory structure, naming conventions, and path resolution patterns.
@@ -24,7 +26,7 @@ Deploy a panel of jurisprudential subagents to analyze close questions of statut
 
 ### Step 0: Read the Panel Roster
 
-Read `~/.claude/skills/jetpanel/references/panel-roster.md` into context. This is the authoritative specification for each panelist's commitments, analytical instructions, and watch items.
+Read `${CLAUDE_SKILL_DIR}/references/panel-roster.md` into context. This is the authoritative specification for each panelist's commitments, analytical instructions, and watch items.
 
 ### Step 1: Identify Input Mode
 
