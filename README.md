@@ -14,6 +14,18 @@ reason about a question; the panelists are AI approximations of named approaches
 not the actual views of the scholars or judges referenced, of the Court, or of any
 justice. It is neither a prediction of how any case will be decided nor legal advice.
 
+**About the panelist names.** Each panelist is labeled with the scholars or
+judges most identified with the interpretive approach it models. The label names
+a school of thought, not a person. No panelist reproduces, approximates, or
+predicts the views of the individual named; none of those individuals is
+affiliated with this project, has been consulted about it, or endorses it. The
+characterizations in the roster describe tendencies of each *methodology*, not
+traits of anyone named.
+
+**What this is not.** It is a research tool that reasons from methodologies, in
+the way a treatise or a set of competing briefs does. It is not consultation
+with an expert, and using it is not obtaining anyone's advice.
+
 ## What It Does
 
 Deploys a panel of five (optionally six) subagents, each representing a distinct jurisprudential methodology, to analyze the same interpretive question in parallel. The current roster reflects one set of interpretive approaches -- feel free to add panelists representing other interpretive approaches you want in the mix.
@@ -49,7 +61,7 @@ Provide a specific legal question plus relevant authority:
 
 Point the panel at an existing bench memo:
 
-> `/jetpanel` -- Analyze the close interpretive questions in 20250319_memo.md
+> `/jetpanel` -- Analyze the close interpretive questions in 20990001_memo.md
 
 The panel reads the memo, identifies close interpretive questions from the issue sections, and runs panel analysis on each.
 

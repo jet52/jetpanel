@@ -196,14 +196,14 @@ Working from the collected analyses, produce the synthesis:
 
 5. **Backward-Reasoning Flags**
    - Review each panelist's self-reported flags.
-   - Independently evaluate: is any panelist working from a preferred result backward to a methodological justification? Most common with:
-     - BARNETT-SOLUM-THOMAS (liberty valence)
-     - VERMEULE (authority valence)
-     - POSNER-BREYER (consequentialist rationalization)
+   - Independently evaluate: is any panelist working from a preferred result backward to a methodological justification? The methodologies most exposed to this are:
+     - the originalist panelist (presumption-of-liberty pull)
+     - the common-good panelist (institutional-authority pull)
+     - the pragmatist panelist (consequentialist pull)
 
 6. **PAULSEN Diagnostic** (if activated)
    - Does PAULSEN's analysis identify a foundational institutional problem that the starting panel assumed away?
-   - Is his resolution judicially available, or is it diagnostic only?
+   - Is the resolution it proposes judicially available, or is it diagnostic only?
    - Note separately from the main synthesis.
 
 ### Step 6: Write Output
