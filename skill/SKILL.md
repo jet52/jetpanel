@@ -16,9 +16,16 @@ Deploy a panel of jurisprudential subagents to analyze close questions of statut
 | -------------- | ------------------------------------------------------ |
 | This skill     | `${CLAUDE_SKILL_DIR}/`                                 |
 | Panel roster   | `${CLAUDE_SKILL_DIR}/references/panel-roster.md`       |
-| Local authority| `~/refs/`                                              |
 
-**Read access to `~/refs/` is pre-authorized.** All agents (including subagents) may read files from this directory without additional permission. Do not modify or delete existing files. Read `~/refs/CLAUDE.md` for directory structure, naming conventions, and path resolution patterns.
+## Sources of Authority
+
+Read authority from online sources. Do not rely on, read from, or write to a local reference tree or cache of any kind; most users have none.
+
+- **North Dakota provisions and opinions** (N.D.C.C., N.D.A.C., court rules, N.D. Constitution, N.D. Supreme Court and Court of Appeals opinions) — the ndlaw MCP server (public endpoint `https://ndlaw.org/mcp`, no credentials). Tool names carry a connection-specific prefix; match on the suffix: `lookup_authority` for a provision's text (pass `as_of_date` for the version in force on a given date), `lookup_opinion` and `get_opinion_text` for an opinion, `get_citing_opinions` for later treatment, `verify_citation` and `verify_quotation` to confirm a cite or a quotation.
+- **Federal and out-of-state cases** — the CourtListener MCP when it is connected; otherwise WebFetch on the opinion's URL (CourtListener or Justia).
+- **Everything else** (federal statutes and regulations, legislative history, historical sources) — WebFetch or WebSearch.
+
+If the ndlaw MCP is not connected, fall back to WebFetch on ndcourts.gov or ndlegis.gov for North Dakota authority.
 
 ---
 
@@ -50,10 +57,11 @@ Extract each close question as a separate panel question. If no close interpreti
 
 For each question, assemble:
 
-1. **The provision text** — the statute, constitutional clause, rule, or regulation at issue. If a local copy exists in `~/refs/`, read it. Otherwise, use WebFetch on the relevant URL.
+1. **The provision text** — the statute, constitutional clause, rule, or regulation at issue. For a North Dakota provision, read it with the ndlaw MCP `lookup_authority`. Otherwise, use WebFetch on the relevant URL.
 
-2. **Relevant precedent** — cases cited by both sides on this question. If `citations.json` exists in the working directory (from a prior jetmemo run), use it for pre-resolved local paths and URLs. Otherwise, identify the key cases from the user's input and look them up:
-   - Local files first (see `~/refs/CLAUDE.md` for path conventions), then ndcourts.gov, CourtListener, or Justia
+2. **Relevant precedent** — cases cited by both sides on this question. If `citations.json` exists in the working directory (from a prior jetmemo run), use it for the parsed citations and their URLs. Otherwise, identify the key cases from the user's input. Either way, look them up:
+   - North Dakota opinions: ndlaw MCP (`lookup_opinion`, then `get_opinion_text`)
+   - Federal and out-of-state cases: CourtListener MCP if connected; otherwise WebFetch on the opinion's URL (CourtListener or Justia)
 
 3. **The competing interpretive positions** — what reading does each side advance, and what interpretive method does each rely on?
 
@@ -118,15 +126,15 @@ Launch all active panelists **simultaneously** using the Agent tool. Each subage
 > - Position B: [Second reading with interpretive basis]
 >
 > **Relevant Authority:**
-> [Precedent, legislative history, historical evidence, canons — with file paths or URLs for lookup]
+> [Precedent, legislative history, historical evidence, canons — with citations or URLs for lookup]
 >
-> **Read access to `~/refs/` is pre-authorized.** You may read files from this directory without additional permission. Do not modify or delete existing files.
+> **Looking up authority:** For North Dakota provisions and opinions, use the ndlaw MCP (`lookup_authority`, `lookup_opinion`, `get_opinion_text`). For federal and out-of-state cases, use the CourtListener MCP if it is connected; otherwise WebFetch on the URL. Do not look for local reference files, and do not save what you retrieve.
 >
 > ---
 >
 > **Instructions:**
 >
-> 1. Read the provision text and any authority you need from the paths or URLs provided.
+> 1. Read the provision text and any authority you need from the citations or URLs provided.
 > 2. Analyze the question exclusively from your assigned perspective.
 > 3. Apply your analytical instructions rigorously. Do not introduce methods from other perspectives.
 > 4. If your methodology produces a result that is uncomfortable, state it directly. Do not soften.
@@ -149,9 +157,10 @@ Launch all active panelists **simultaneously** using the Agent tool. Each subage
 > [List each citation relied upon with pinpoint references and what it
 > establishes. For each, indicate the source:
 >   - (provided) — from the authority packet
->   - (local) — found in ~/refs/ beyond what was provided
->   - (external) — retrieved via web research
-> For (external) sources, include the URL where the material was found.]
+>   - (external) — retrieved beyond what was provided, via the ndlaw MCP,
+>     the CourtListener MCP, or web research
+> For (external) sources, name the source (ndlaw MCP, CourtListener MCP)
+> or include the URL where the material was found.]
 >
 > ### Flags
 > [Any watch items triggered — backward reasoning, manufactured confidence,
@@ -292,8 +301,8 @@ This section slots into the bench memo after the issue's Analysis paragraph and 
 | Content                | Strategy                               |
 | ---------------------- | -------------------------------------- |
 | Panel roster           | Orchestrator reads once; extracts relevant section per subagent |
-| Provision text         | Local `~/refs/` files preferred; web fallback |
-| Precedent              | Use `citations.json` if available; local files then web |
+| Provision text         | ndlaw MCP for North Dakota provisions; web otherwise |
+| Precedent              | Use `citations.json` if available; ndlaw MCP for North Dakota opinions, CourtListener MCP or web otherwise |
 | Subagent prompts       | Each gets only its own methodology section, not the full roster |
 | Synthesis              | Orchestrator collects structured outputs; no raw document re-reading |
 
@@ -306,7 +315,7 @@ This section slots into the bench memo after the issue's Analysis paragraph and 
 ## Fallback Handling
 
 - If a subagent fails or times out: note the gap in the synthesis and proceed with the remaining panelists. A 4-panelist synthesis is still valuable.
-- If authority lookup fails (no local file, web fetch fails): the subagent should note "authority not verified" and analyze based on the provision text and competing positions alone.
+- If authority lookup fails (the MCP lookup and the web fetch both fail): the subagent should note "authority not verified" and analyze based on the provision text and competing positions alone.
 - If the question is not an interpretive question (e.g., purely procedural, factual sufficiency): tell the user the panel is designed for interpretive questions and ask whether they want to proceed anyway.
 
 ## Important Rules
@@ -314,6 +323,6 @@ This section slots into the bench memo after the issue's Analysis paragraph and 
 - **Subagents do not see each other's analyses.** This is enforced by parallel execution. Do not summarize one panelist's view for another.
 - **Disagreement is the point.** Do not seek consensus in the synthesis. Map the disagreement and trace it to methodological commitments.
 - **Label methodology explicitly.** Every analytical claim in every subagent output must be traceable to a specific methodological commitment.
-- **Do not fabricate authority.** Subagents may cite cases and sources provided in the authority packet, found in `~/refs/`, or retrieved via web research (WebFetch/WebSearch). If a subagent retrieves authority beyond the provided packet, it must tag the source as described in the Key Authorities format and include the URL. If a subagent's methodology calls for historical evidence that is not available and cannot be found, it should say so honestly.
+- **Do not fabricate authority.** Subagents may cite cases and sources provided in the authority packet, retrieved via the ndlaw MCP or the CourtListener MCP, or retrieved via web research (WebFetch/WebSearch). If a subagent retrieves authority beyond the provided packet, it must tag the source as described in the Key Authorities format and name the source or include the URL. If a subagent's methodology calls for historical evidence that is not available and cannot be found, it should say so honestly.
 - **Watch items are mandatory.** Each subagent must report on watch items even if none are triggered.
 - **The synthesis is not a vote.** Do not count panelists as if this were a poll. Trace the reasoning.

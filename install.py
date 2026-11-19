@@ -38,13 +38,6 @@ def main():
     else:
         print("jetmemo skill not found — standalone mode only.")
 
-    # Check for ~/refs/ (optional but improves authority lookup)
-    refs_dir = Path.home() / "refs"
-    if refs_dir.is_dir():
-        print(f"~/refs/ directory found — local authority lookup available.")
-    else:
-        print("~/refs/ not found — will use web lookups for authority.")
-
     print("Done.")
 
 

@@ -80,26 +80,24 @@ The panel produces a condensed analysis section that is inserted into the bench 
 
 Full panel analysis document (`{question}_panel.md`) with:
 - Each panelist's complete analysis labeled by methodology
-- Key authorities cited by each panelist, tagged by source (provided, local, or external with URLs)
+- Key authorities cited by each panelist, tagged by source (provided, or external with the source or URL)
 - Synthesis mapping convergence, divergence, domain weighting, and backward-reasoning flags
 
 ### Integration (bench memo)
 
 Condensed section inserted into the memo showing the panel split, each school's position in 1-3 sentences, and the strongest arguments each way.
 
-## Local Authority
+## Sources of Authority
 
-The skill works best with a local `~/refs/` directory containing:
+The skill keeps no local reference data and writes no cache. It reads authority online:
 
-| Path | Content |
-|------|---------|
-| `~/refs/nd/opin/markdown/` | ND Supreme Court opinions (markdown) |
-| `~/refs/nd/code/` | North Dakota Century Code |
-| `~/refs/nd/regs/` | North Dakota Administrative Code |
-| `~/refs/nd/rule/` | North Dakota Court Rules |
-| `~/refs/nd/cnst/` | North Dakota Constitution |
+| Authority | Source |
+|-----------|--------|
+| North Dakota opinions, N.D.C.C., N.D.A.C., court rules, N.D. Constitution | [ndlaw MCP server](https://ndlaw.org) (public endpoint `https://ndlaw.org/mcp`, no credentials) |
+| Federal and out-of-state cases | CourtListener MCP when connected; otherwise the opinion's URL |
+| Everything else | Web lookups |
 
-Without `~/refs/`, the skill falls back to web lookups for authority.
+Without the ndlaw MCP server, the skill falls back to web lookups for North Dakota authority.
 
 ## Token Budget
 
@@ -108,7 +106,8 @@ Without `~/refs/`, the skill falls back to web lookups for authority.
 ## Requirements
 
 - Claude Code
-- `~/refs/` directory (optional, improves authority lookup)
+- ndlaw MCP server (recommended, for North Dakota authority)
+- CourtListener MCP (optional, for federal and out-of-state cases)
 
 ## License
 
